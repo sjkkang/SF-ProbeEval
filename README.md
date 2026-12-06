@@ -64,7 +64,7 @@ Five SentEval-style probing tasks built from the corpus, generated automatically
 
 | Task | What it probes | Classes | Test *N* |
 |---|---|---:|---:|
-| **Word Contents** | period and SF vocabulary | 5 | 350 |
+| **Word Contents** | lexical content retained in the sentence vector | 5 | 350 |
 | **Tree Depth** | syntactic depth of vintage prose (depth 5–12) | 8 | 360 |
 | **BShift** | sensitivity to local word-order inversion | 2 | 600 |
 | **SOMO** | semantic odd-man-out in SF contexts | 2 | 600 |

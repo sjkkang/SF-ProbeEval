@@ -218,7 +218,7 @@ footer{padding:36px 0 60px;color:var(--text-2);font-size:14px}
   <p class="sub">How much does each sentence encoder know about pulp-era prose? A probing task freezes the encoder, trains a small classifier on its sentence vectors, and measures test accuracy: the higher the score, the more of that linguistic property the vectors carry.</p>
   <div class="find sans">
     <div class="tile"><div class="v">+7.57 <span class="u">pts</span></div><div class="l"><b>BERT</b> average, 55.50 → 63.07 over the original encoder (RoBERTa +4.04, 54.25 → 58.29). Highest average of all methods for both encoders.</div></div>
-    <div class="tile"><div class="v">+32.6 <span class="u">pts</span></div><div class="l"><b>Period vocabulary</b> (Word Contents): BERT 47.14 → 79.71, RoBERTa 56.00 → 80.86. Topic-aware masking teaches the domain lexicon.</div></div>
+    <div class="tile"><div class="v">+32.6 <span class="u">pts</span></div><div class="l"><b>Lexical content</b> (Word Contents): BERT 47.14 → 79.71, RoBERTa 56.00 → 80.86. After topic-aware adaptation the sentence vectors keep far more of what a sentence actually says.</div></div>
     <div class="tile"><div class="v">66.67<span class="u">%</span></div><div class="l"><b>Word order kept</b> (RoBERTa BShift): generic contrastive tuning falls to 48.33 (SimCSE) and 53.33 (DiffCSE); the proposed method stays close to the original 67.17.</div></div>
     <div class="tile"><div class="v">+9.11 <span class="u">pts</span></div><div class="l"><b>Same data, same budget</b>: over SimCSE for RoBERTa (+6.85 over DiffCSE); BERT +5.51 / +3.01. The gain comes from graded LLM supervision, not from the data.</div></div>
   </div>
@@ -343,7 +343,7 @@ INPUT_DATA_DIR=/path/to/amazing_stories ./scripts/run_full_pipeline.sh</pre>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TASK_DESC = {
-  word_content: "Which of five target words (little, great, world, earth, come) does the sentence contain? Probes period and genre vocabulary.",
+  word_content: "Word Contents: from the sentence vector alone, recover which of five frequent corpus words the sentence contains. Probes how much of a sentence's lexical content the embedding preserves.",
   treedepth: "Predict the maximum depth of the sentence's parse tree (5–12). Probes the syntax of vintage prose.",
   bshift: "Has a pair of adjacent words been inverted? O = original, I = inverted.",
   somo: "Has one word been replaced by a semantically odd word? O = original, C = changed.",
