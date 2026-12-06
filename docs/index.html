@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SF-ProbeEval · Probing pulp-era science fiction</title>
+<title>SF-ProbeEval · LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%239a3412%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22%3ESF%3C/text%3E%3C/svg%3E">
 <meta name="description" content="SF-ProbeEval: a probing benchmark and LLM-guided weighted contrastive learning for domain adaptation on pulp-era science fiction (Kang 2025, Electronics 14(17):3351).">
 <meta name="author" content="Sujin Kang">
 <style>
@@ -36,7 +37,7 @@ nav a{color:var(--text-2);text-decoration:none;font-size:14px}
 nav a:hover{color:var(--accent)}
 .hero{padding:64px 0 36px;border-bottom:1px solid var(--line)}
 .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:.3em 0 .35em;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin:.3em 0 .35em;font-weight:600;letter-spacing:-.01em}
 .lede{font-size:19px;color:var(--text-2);max-width:760px}
 .byline{margin-top:18px;font-size:15px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -45,6 +46,7 @@ h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:.3em 0 .35em;font-weig
 .btn:hover{border-color:var(--accent)}
 section{padding:52px 0;border-bottom:1px solid var(--line)}
 h2{font-size:28px;margin:0 0 6px;font-weight:600}
+.abs{font-size:17px;max-width:860px;text-align:justify;hyphens:auto}
 .sub{color:var(--text-2);margin:0 0 26px;max-width:780px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:32px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
@@ -87,6 +89,7 @@ tr.best td{font-weight:600}
 .pair{border-bottom:1px solid var(--line);padding:12px 0}
 .pair:last-child{border-bottom:0}
 .pair .s{margin:2px 0}
+mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
 .pair mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
 .topics{display:flex;flex-wrap:wrap;gap:8px}
 .topics .pill{font-size:13px;padding:3px 10px}
@@ -100,18 +103,17 @@ footer{padding:36px 0 60px;color:var(--text-2);font-size:14px}
 <body>
 <header class="top sans"><div class="wrap"><nav aria-label="Sections">
   <a class="brand" href="#top">SF-ProbeEval</a>
-  <a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a>
+  <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a>
   <a href="#validation">Validation</a><a href="#pipeline">Pipeline</a><a href="#cite">Cite</a>
   <a href="https://github.com/sjkkang/SF-ProbeEval">GitHub</a>
 </nav></div></header>
 
 <main id="top">
 <div class="hero"><div class="wrap">
-  <div class="kicker sans">Benchmark · Method · Data</div>
-  <h1>Probing language models on pulp-era science fiction</h1>
-  <p class="lede">SF-ProbeEval is a probing benchmark for sentence representations of early 20th-century science-fiction prose, released with an LLM-guided weighted contrastive learning framework that adapts BERT and RoBERTa to the domain in two training epochs.</p>
-  <p class="byline"><b>Sujin Kang</b> · Department of English Language and Literature, Kyungpook National University<br>
-  <span class="meta">Kang, S. (2025). LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction. <i>Electronics</i>, 14(17), 3351.</span></p>
+  <div class="kicker sans"><i>Electronics</i> 2025, 14(17), 3351 · Open access</div>
+  <h1 class="ptitle">LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction</h1>
+  <p class="byline"><b>Sujin Kang</b> · Department of English Language and Literature, Kyungpook National University</p>
+  <p class="lede"><b>SF-ProbeEval</b> is the benchmark, code and data of this article: the first probing benchmark for sentence representations of early 20th-century science-fiction prose, released with an LLM-guided weighted contrastive learning framework that adapts BERT and RoBERTa to the domain in two training epochs.</p>
   <div class="btns sans">
     <a class="btn primary" href="https://doi.org/10.3390/electronics14173351">Read the article (open access)</a>
     <a class="btn" href="https://github.com/sjkkang/SF-ProbeEval">Code &amp; data on GitHub</a>
@@ -120,6 +122,15 @@ footer{padding:36px 0 60px;color:var(--text-2);font-size:14px}
   </div>
   <div class="tiles sans" id="tiles"></div>
 </div></div>
+
+<section id="abstract"><div class="wrap">
+  <div class="controls sans" style="justify-content:space-between"><h2 style="margin:0">Abstract</h2>
+  <div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">English</button><button data-l="ko" aria-pressed="false">국문 요약</button></div></div>
+  <p class="abs" data-lang="en">Domain adaptation of pre-trained language models remains challenging, especially for specialized text collections that include distinct vocabularies and unique semantic structures. Existing contrastive learning methods frequently rely on generic masking techniques and coarse-grained similarity measures, which limit their ability to capture fine-grained, domain-specific linguistic nuances. This paper proposes an enhanced domain adaptation framework by integrating weighted contrastive learning guided by large language model (LLM) feedback and a novel topic-aware masking strategy. Specifically, topic modeling is utilized to systematically identify semantically crucial domain-specific terms, enabling the creation of meaningful contrastive pairs through three targeted masking strategies: single-keyword, multiple-keyword, and partial-keyword masking. Each masked sentence undergoes LLM-guided reconstruction, accompanied by graduated similarity assessments that serve as continuous, fine-grained supervision signals. Experiments conducted on an early 20th-century science fiction corpus demonstrate that the proposed approach consistently outperforms existing baselines, such as SimCSE and DiffCSE, across multiple linguistic probing tasks within the newly introduced SF-ProbeEval benchmark. Furthermore, the proposed method achieves these performance improvements with significantly reduced computational requirements, highlighting its practical applicability for efficient and interpretable adaptation of language models to specialized domains.</p>
+  <p class="abs" data-lang="ko" hidden>사전학습 언어모델을 특수한 텍스트 집합에 적응시키기 위해, 토픽 모델링으로 도메인 핵심어를 찾아 마스킹하고(단일·복수·부분 키워드), 대규모 언어모델이 복원한 문장과 원문의 유사도를 0–5점으로 평가하게 하여 그 점수를 대조학습의 가중치로 사용하는 프레임워크를 제안한다. 1926–1931년 『어메이징 스토리즈』 코퍼스로 구축한 최초의 펄프 SF 탐침 벤치마크 SF-ProbeEval에서, 제안 방법은 2 epoch의 학습만으로 SimCSE·DiffCSE를 일관되게 앞섰다(평균 BERT 63.07%, RoBERTa 58.29%). 전문가 3인의 검증(ICC 0.975)으로 LLM 감독 신호의 타당성을 확인했다.</p>
+  <p class="meta sans"><b>Keywords</b> · domain adaptation; contrastive learning; large language models; efficient AI; model optimization; neural networks; computational efficiency<br>
+  Received 31 July 2025 · Revised 19 August 2025 · Accepted 20 August 2025 · Published 22 August 2025 · Academic editor: Arkaitz Zubiaga</p>
+</div></section>
 
 <section id="method"><div class="wrap">
   <h2>Method</h2>
@@ -130,6 +141,21 @@ footer{padding:36px 0 60px;color:var(--text-2);font-size:14px}
     <div class="step"><b>1 · Topic-aware masking</b><p>BERTopic (30 topics) over 531 stories yields a domain lexicon. Sentences are masked by single-keyword, multiple-keyword or partial-keyword strategies (<i>space-ships</i> → <i>&lt;mask&gt;ships</i>).</p></div>
     <div class="step"><b>2 · LLM reconstruction &amp; graded similarity</b><p>GPT-4.1-mini fills the masks in period style and scores each pair on a 0–5 rubric covering meaning, SF devices, setting and topic words.</p></div>
     <div class="step"><b>3 · Weighted contrastive learning</b><p>The grade weights the contrastive loss; an RTD loss adds token-level sensitivity: <span class="mono">L = L<sub>contrast</sub> + λ·L<sub>RTD</sub></span>, λ = 0.005, τ = 0.05, 2 epochs.</p></div>
+  </div>
+  <div class="grid2 sans">
+    <div class="card"><b>Masking strategies</b>
+      <table style="margin-top:8px"><tbody>
+        <tr><td>Single</td><td class="serif">At least, I have employed a <mark>&lt;mask&gt;</mark> destructive to haemoglobin—the red blood cells. <span class="meta">(ray)</span></td></tr>
+        <tr><td>Multiple</td><td>The <mark>&lt;mask&gt;</mark> of this <mark>&lt;mask&gt;</mark> was assuredly interior to the orbit of the earth … has any <mark>&lt;mask&gt;</mark> at all. <span class="meta">(orbit, planet, satellite)</span></td></tr>
+        <tr><td>Partial</td><td>in four great cones, or <mark>&lt;mask&gt;</mark>ships, to establish themselves upon earth. <span class="meta">(space-)</span></td></tr>
+      </tbody></table></div>
+    <div class="card"><b>Graded LLM similarity</b>
+      <table style="margin-top:8px"><thead><tr><th>Original → reconstruction</th><th class="n">Score</th></tr></thead><tbody>
+        <tr><td><i>apparatus</i> → <i>equipment</i> (“…with our ___ in a building…”)</td><td class="n"><b>5</b></td></tr>
+        <tr><td><i>information</i> → <i>technology</i> (“…to give the Hans…”)</td><td class="n"><b>4</b></td></tr>
+        <tr><td><i>gas</i> → <i>pipe</i> (“The ___ for this purpose is drawn…”)</td><td class="n"><b>3</b></td></tr>
+        <tr><td><i>star … solar system</i> → <i>ship … harbor</i></td><td class="n"><b>2</b></td></tr>
+      </tbody></table></div>
   </div>
   <h3 class="sans" style="font-size:16px;margin:28px 0 10px">BERTopic topics of the corpus (1926–1931)</h3>
   <p class="meta sans" style="margin-top:0">Highlighted: the five clusters shown in the embedding figure below.</p>
@@ -326,6 +352,7 @@ function init(){
   $("#pnext").onclick = () => { pstate.p++; renderPairs(); };
   renderPairs();
 
+  document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { press("[data-l]", b); document.querySelectorAll(".abs").forEach(p => p.hidden = p.dataset.lang !== b.dataset.l); });
   $("#copyBib").onclick = () => navigator.clipboard.writeText($("#bib").textContent).then(() => { $("#copyBib").textContent = "Copied"; setTimeout(() => $("#copyBib").textContent = "Copy BibTeX", 1500); });
 }
 

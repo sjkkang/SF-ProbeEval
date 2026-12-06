@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use SF-ProbeEval, please cite the article below."
-title: "SF-ProbeEval: a probing benchmark and LLM-guided domain-adaptation pipeline for pulp-era science fiction"
+title: "SF-ProbeEval: benchmark, code and data for 'LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction'"
 type: software
 authors:
   - family-names: Kang
