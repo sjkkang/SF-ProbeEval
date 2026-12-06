@@ -18,13 +18,6 @@ Domain adaptation of pre-trained language models remains challenging, especially
 
 **Keywords:** domain adaptation; contrastive learning; large language models; efficient AI; model optimization; neural networks; computational efficiency
 
-<details>
-<summary><b>국문 요약</b></summary>
-
-사전학습 언어모델을 특수한 텍스트 집합에 적응시키기 위해, 토픽 모델링으로 도메인 핵심어를 찾아 마스킹하고(단일·복수·부분 키워드), 대규모 언어모델이 복원한 문장과 원문의 유사도를 0–5점으로 평가하게 하여 그 점수를 대조학습의 가중치로 사용하는 프레임워크를 제안한다. 1926–1931년 『어메이징 스토리즈』 코퍼스로 구축한 최초의 펄프 SF 탐침 벤치마크 SF-ProbeEval에서, 제안 방법은 2 epoch의 학습만으로 SimCSE·DiffCSE를 일관되게 앞섰다(평균 BERT 63.07%, RoBERTa 58.29%). 전문가 3인의 검증(ICC 0.975)으로 LLM 감독 신호의 타당성을 확인했다.
-
-</details>
-
 ## Highlights
 
 - **SF-ProbeEval**: five expert-validated probing tasks (8,400 items) for pulp-era science fiction, the first benchmark of its kind.
@@ -71,7 +64,7 @@ Five SentEval-style probing tasks built from the corpus, generated automatically
 
 | Task | What it probes | Classes | Test *N* |
 |---|---|---:|---:|
-| **Word Contents** | period and SF vocabulary | 5 | 350 |
+| **Word Contents** | lexical content retained in the sentence vector | 5 | 350 |
 | **Tree Depth** | syntactic depth of vintage prose (depth 5–12) | 8 | 360 |
 | **BShift** | sensitivity to local word-order inversion | 2 | 600 |
 | **SOMO** | semantic odd-man-out in SF contexts | 2 | 600 |
@@ -106,6 +99,10 @@ Probing accuracy (%) on SF-ProbeEval (article Table 3; `results/table3_main_comp
 ![t-SNE](docs/images/Figure2_tsne.png)
 *Figure 2. t-SNE of sentence embeddings for five BERTopic clusters (Neptunian Cataclysm, Scientific Crime Trial, Carnivorous Creatures, Rocket Propulsion Engineering, Court Rituals). Top: original encoders; bottom: adapted with the proposed framework.*
 
+## Topic landscape
+
+BERTopic over 18,598 paragraphs yields 30 topics (article Appendix C); their c-TF-IDF keywords form the domain lexicon used for masking. Labels, sizes and top keywords: [`results/bertopic_topic_keywords.csv`](results/bertopic_topic_keywords.csv). The project site has an [interactive topic map](https://sjkkang.github.io/SF-ProbeEval/#topics).
+
 ## Human validation of the LLM supervision
 
 250 sentence pairs (50 per score level) were rated by three experts on the same 0–5 rubric (`data/expert_annotations/`, `results/tableA5_human_validation.csv`).
@@ -130,7 +127,7 @@ SF-ProbeEval/
 │   └── evaluation/                  # expert-annotation sampling
 ├── prompts/                         # GPT-4.1-mini infilling and similarity-scoring prompts (Appendix A.1)
 ├── configs/training.yaml            # hyperparameters (Table 1, Section 3.6)
-├── results/                         # Tables 3, 4, A2, A4, A5 as CSV
+├── results/                         # Tables 3, 4, A2, A4, A5 and BERTopic keywords as CSV
 ├── scripts/                         # environment setup, full pipeline, topic analysis
 ├── docs/                            # project site (GitHub Pages) and figures
 ├── DATA_CARD.md  CITATION.cff  CHANGELOG.md

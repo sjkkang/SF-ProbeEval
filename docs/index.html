@@ -96,6 +96,24 @@ mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
 .topics .pill.hl{background:var(--accent-soft);border-color:var(--accent)}
 pre.bib{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px}
 .ext{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:6px}
+.find .v{font-size:30px}.find .u{font-size:15px;color:var(--text-2);font-weight:400}.find .l{font-size:14px;line-height:1.45}
+.fig2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.fig2{grid-template-columns:1fr}}
+.fig2 figcaption{text-align:center}
+img.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:2vw}
+.lb.on{display:flex}.lb img{max-width:96vw;max-height:94vh;background:#fff;border-radius:6px}
+.tmap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+@media (max-width:860px){.tmap{grid-template-columns:1fr}}
+.tm-canvas{position:relative;height:520px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tm-canvas canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.tm-list{max-height:360px;overflow-y:auto;margin-top:12px;border-top:1px solid var(--line)}
+.tm-row{display:grid;grid-template-columns:44px 1fr 70px;gap:8px;align-items:center;padding:5px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.tm-row:hover{background:var(--surface-2)}.tm-row.sel{background:var(--accent-soft)}
+.tm-row .bar{height:8px;border-radius:0 4px 4px 0;background:var(--s1)}
+.kw{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.kw .bar{height:10px;background:var(--accent);border-radius:0 4px 4px 0;opacity:.8}
 footer{padding:36px 0 60px;color:var(--text-2);font-size:14px}
 .sr{position:absolute;left:-9999px}
 </style>
@@ -103,7 +121,7 @@ footer{padding:36px 0 60px;color:var(--text-2);font-size:14px}
 <body>
 <header class="top sans"><div class="wrap"><nav aria-label="Sections">
   <a class="brand" href="#top">SF-ProbeEval</a>
-  <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a>
+  <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#topics">Topics</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a>
   <a href="#validation">Validation</a><a href="#pipeline">Pipeline</a><a href="#cite">Cite</a>
   <a href="https://github.com/sjkkang/SF-ProbeEval">GitHub</a>
 </nav></div></header>
@@ -124,10 +142,8 @@ footer{padding:36px 0 60px;color:var(--text-2);font-size:14px}
 </div></div>
 
 <section id="abstract"><div class="wrap">
-  <div class="controls sans" style="justify-content:space-between"><h2 style="margin:0">Abstract</h2>
-  <div class="seg" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">English</button><button data-l="ko" aria-pressed="false">국문 요약</button></div></div>
-  <p class="abs" data-lang="en">Domain adaptation of pre-trained language models remains challenging, especially for specialized text collections that include distinct vocabularies and unique semantic structures. Existing contrastive learning methods frequently rely on generic masking techniques and coarse-grained similarity measures, which limit their ability to capture fine-grained, domain-specific linguistic nuances. This paper proposes an enhanced domain adaptation framework by integrating weighted contrastive learning guided by large language model (LLM) feedback and a novel topic-aware masking strategy. Specifically, topic modeling is utilized to systematically identify semantically crucial domain-specific terms, enabling the creation of meaningful contrastive pairs through three targeted masking strategies: single-keyword, multiple-keyword, and partial-keyword masking. Each masked sentence undergoes LLM-guided reconstruction, accompanied by graduated similarity assessments that serve as continuous, fine-grained supervision signals. Experiments conducted on an early 20th-century science fiction corpus demonstrate that the proposed approach consistently outperforms existing baselines, such as SimCSE and DiffCSE, across multiple linguistic probing tasks within the newly introduced SF-ProbeEval benchmark. Furthermore, the proposed method achieves these performance improvements with significantly reduced computational requirements, highlighting its practical applicability for efficient and interpretable adaptation of language models to specialized domains.</p>
-  <p class="abs" data-lang="ko" hidden>사전학습 언어모델을 특수한 텍스트 집합에 적응시키기 위해, 토픽 모델링으로 도메인 핵심어를 찾아 마스킹하고(단일·복수·부분 키워드), 대규모 언어모델이 복원한 문장과 원문의 유사도를 0–5점으로 평가하게 하여 그 점수를 대조학습의 가중치로 사용하는 프레임워크를 제안한다. 1926–1931년 『어메이징 스토리즈』 코퍼스로 구축한 최초의 펄프 SF 탐침 벤치마크 SF-ProbeEval에서, 제안 방법은 2 epoch의 학습만으로 SimCSE·DiffCSE를 일관되게 앞섰다(평균 BERT 63.07%, RoBERTa 58.29%). 전문가 3인의 검증(ICC 0.975)으로 LLM 감독 신호의 타당성을 확인했다.</p>
+  <h2>Abstract</h2>
+  <p class="abs">Domain adaptation of pre-trained language models remains challenging, especially for specialized text collections that include distinct vocabularies and unique semantic structures. Existing contrastive learning methods frequently rely on generic masking techniques and coarse-grained similarity measures, which limit their ability to capture fine-grained, domain-specific linguistic nuances. This paper proposes an enhanced domain adaptation framework by integrating weighted contrastive learning guided by large language model (LLM) feedback and a novel topic-aware masking strategy. Specifically, topic modeling is utilized to systematically identify semantically crucial domain-specific terms, enabling the creation of meaningful contrastive pairs through three targeted masking strategies: single-keyword, multiple-keyword, and partial-keyword masking. Each masked sentence undergoes LLM-guided reconstruction, accompanied by graduated similarity assessments that serve as continuous, fine-grained supervision signals. Experiments conducted on an early 20th-century science fiction corpus demonstrate that the proposed approach consistently outperforms existing baselines, such as SimCSE and DiffCSE, across multiple linguistic probing tasks within the newly introduced SF-ProbeEval benchmark. Furthermore, the proposed method achieves these performance improvements with significantly reduced computational requirements, highlighting its practical applicability for efficient and interpretable adaptation of language models to specialized domains.</p>
   <p class="meta sans"><b>Keywords</b> · domain adaptation; contrastive learning; large language models; efficient AI; model optimization; neural networks; computational efficiency<br>
   Received 31 July 2025 · Revised 19 August 2025 · Accepted 20 August 2025 · Published 22 August 2025 · Academic editor: Arkaitz Zubiaga</p>
 </div></section>
@@ -135,8 +151,8 @@ footer{padding:36px 0 60px;color:var(--text-2);font-size:14px}
 <section id="method"><div class="wrap">
   <h2>Method</h2>
   <p class="sub">Generic masking ignores which words carry a specialised domain. The framework lets topic modelling choose what to mask, lets an LLM reconstruct and grade each variant, and turns that grade into a weight in the contrastive objective.</p>
-  <figure><img src="images/Figure1_workflow.png" alt="Workflow: domain corpus, BERTopic, topic-aware masking, GPT-4.1-mini infilling and graded scoring, weighted contrastive learning with replaced-token detection" loading="lazy">
-  <figcaption>Figure 1. (A) LLM-guided contrastive pair generation. (B) Weighted contrastive learning with replaced-token detection (RTD).</figcaption></figure>
+  <figure><img class="zoom" src="images/Figure1_workflow.png" alt="Workflow: domain corpus, BERTopic, topic-aware masking, GPT-4.1-mini infilling and graded scoring, weighted contrastive learning with replaced-token detection" loading="lazy">
+  <figcaption>Figure 1. (A) LLM-guided contrastive pair generation. (B) Weighted contrastive learning with replaced-token detection (RTD). Click to enlarge.</figcaption></figure>
   <div class="steps sans">
     <div class="step"><b>1 · Topic-aware masking</b><p>BERTopic (30 topics) over 531 stories yields a domain lexicon. Sentences are masked by single-keyword, multiple-keyword or partial-keyword strategies (<i>space-ships</i> → <i>&lt;mask&gt;ships</i>).</p></div>
     <div class="step"><b>2 · LLM reconstruction &amp; graded similarity</b><p>GPT-4.1-mini fills the masks in period style and scores each pair on a 0–5 rubric covering meaning, SF devices, setting and topic words.</p></div>
@@ -157,9 +173,29 @@ footer{padding:36px 0 60px;color:var(--text-2);font-size:14px}
         <tr><td><i>star … solar system</i> → <i>ship … harbor</i></td><td class="n"><b>2</b></td></tr>
       </tbody></table></div>
   </div>
-  <h3 class="sans" style="font-size:16px;margin:28px 0 10px">BERTopic topics of the corpus (1926–1931)</h3>
-  <p class="meta sans" style="margin-top:0">Highlighted: the five clusters shown in the embedding figure below.</p>
-  <div class="topics sans" id="topics"></div>
+</div></section>
+
+<section id="topics"><div class="wrap">
+  <h2>Topic landscape of the corpus</h2>
+  <p class="sub">BERTopic on 18,598 paragraphs of <i>Amazing Stories</i> (1926–1931) yields 30 topics; their c-TF-IDF keywords form the domain lexicon that drives topic-aware masking. Each dot is a paragraph placed by its sentence embedding (UMAP, 2-D). Select a topic on the map or in the list to see its keywords.</p>
+  <div class="tmap sans">
+    <div class="card tm-left">
+      <div class="controls" style="margin-bottom:8px">
+        <label class="meta"><input type="checkbox" id="showNoise"> Show paragraphs not assigned to a topic</label>
+        <button class="btn" type="button" id="fig2Sel" style="padding:5px 10px;font-size:13px">Highlight the five Figure 2 topics</button>
+        <button class="btn" type="button" id="clearSel" style="padding:5px 10px;font-size:13px">Clear</button>
+      </div>
+      <div class="tm-canvas" id="tmWrap"><canvas id="tmCanvas"></canvas><div class="tip" id="tmTip"></div></div>
+      <p class="meta" id="tmNote"></p>
+    </div>
+    <div class="card tm-right">
+      <div id="tmDetail"></div>
+      <div class="tm-list" id="tmList"></div>
+    </div>
+  </div>
+  <details class="sans meta" style="margin-top:12px"><summary>Model settings</summary>
+    <p>Sentence embeddings: all-MiniLM-L12-v2 · UMAP (n_neighbors 15, 10 components, min_dist 0.1) · HDBSCAN (min_cluster_size 30) · c-TF-IDF keywords · topic diversity 0.874. Topic labels are those of the article (Appendix C, Table A2). Paragraphs are normalised for topic modelling only (lower-casing, stop-word removal, lemmatisation); the masked training sentences keep their original orthography. Data: <a href="https://github.com/sjkkang/SF-ProbeEval/blob/main/results/bertopic_topic_keywords.csv">results/bertopic_topic_keywords.csv</a>.</p>
+  </details>
 </div></section>
 
 <section id="benchmark"><div class="wrap">
@@ -179,7 +215,20 @@ footer{padding:36px 0 60px;color:var(--text-2);font-size:14px}
 
 <section id="results"><div class="wrap">
   <h2>Results</h2>
-  <p class="sub">Probing accuracy (%) on SF-ProbeEval. The main comparison includes the original encoders; the controlled comparison trains every method on the same domain data.</p>
+  <p class="sub">How much does each sentence encoder know about pulp-era prose? A probing task freezes the encoder, trains a small classifier on its sentence vectors, and measures test accuracy: the higher the score, the more of that linguistic property the vectors carry.</p>
+  <div class="find sans">
+    <div class="tile"><div class="v">+7.57 <span class="u">pts</span></div><div class="l"><b>BERT</b> average, 55.50 → 63.07 over the original encoder (RoBERTa +4.04, 54.25 → 58.29). Highest average of all methods for both encoders.</div></div>
+    <div class="tile"><div class="v">+32.6 <span class="u">pts</span></div><div class="l"><b>Lexical content</b> (Word Contents): BERT 47.14 → 79.71, RoBERTa 56.00 → 80.86. After topic-aware adaptation the sentence vectors keep far more of what a sentence actually says.</div></div>
+    <div class="tile"><div class="v">66.67<span class="u">%</span></div><div class="l"><b>Word order kept</b> (RoBERTa BShift): generic contrastive tuning falls to 48.33 (SimCSE) and 53.33 (DiffCSE); the proposed method stays close to the original 67.17.</div></div>
+    <div class="tile"><div class="v">+9.11 <span class="u">pts</span></div><div class="l"><b>Same data, same budget</b>: over SimCSE for RoBERTa (+6.85 over DiffCSE); BERT +5.51 / +3.01. The gain comes from graded LLM supervision, not from the data.</div></div>
+  </div>
+  <details class="sans" style="margin:14px 0 22px"><summary><b>How to read the chart</b></summary>
+    <div class="meta" style="margin-top:8px">
+      <p><b>Main comparison</b> (article Table 3) sets the original encoder beside three domain-adapted versions. <b>Controlled</b> (Table 4) trains SimCSE, DiffCSE and the proposed method on exactly the same pulp-era data for two epochs, isolating the effect of the training objective.</p>
+      <p><b>Chance level</b> differs by task: Word Contents 20% (5 target words), Tree Depth 12.5% (8 depth classes), BShift, SOMO and Coord_Inv 50% (two classes). Tree Depth is the most demanding task for every model (13–21%), as in general-domain probing studies; syntax-aware masking is the article's next step for it.</p>
+      <p><b>Average</b> is the unweighted mean of the five task accuracies. Hover a bar for its value; open “Table view” for the numbers.</p>
+    </div>
+  </details>
   <div class="controls sans">
     <div class="seg" role="group" aria-label="Table"><button data-t="table3" aria-pressed="true">Main comparison</button><button data-t="table4" aria-pressed="false">Controlled (same data)</button></div>
     <div class="seg" role="group" aria-label="Encoder"><button data-e="BERT" aria-pressed="true">BERT</button><button data-e="RoBERTa" aria-pressed="false">RoBERTa</button></div>
@@ -203,8 +252,14 @@ footer{padding:36px 0 60px;color:var(--text-2);font-size:14px}
         <tr><td>Masking ratio</td><td>BERT 0.30 · RoBERTa 0.20</td></tr>
       </tbody></table></div>
   </div>
-  <figure style="margin-top:26px"><img src="images/Figure2_tsne.png" alt="t-SNE projections of sentence embeddings for five topic clusters, original encoders on top and adapted encoders below" loading="lazy">
-  <figcaption>Figure 2. t-SNE of sentence embeddings for five topic clusters (Neptunian Cataclysm, Scientific Crime Trial, Carnivorous Creatures, Rocket Propulsion Engineering, Court Rituals; 1,962 segments). Top: original encoders. Bottom: adapted with the proposed framework.</figcaption></figure>
+  <h3 class="sans" style="font-size:18px;margin:34px 0 6px">Embedding space</h3>
+  <p class="meta sans" style="margin:0 0 12px">t-SNE of sentence embeddings for five topics (1,962 segments): Neptunian Cataclysm (blue circles), Scientific Crime Trial (orange squares), Carnivorous Creatures (green triangles), Rocket Propulsion Engineering (red diamonds), Court Rituals (purple crosses). After adaptation the topics form tighter, better separated regions. Click a panel to enlarge.</p>
+  <div class="fig2">
+    <figure><img class="zoom" src="images/Figure2_a_bert_base.png" alt="t-SNE, BERT-base" loading="lazy"><figcaption>(a) BERT-base</figcaption></figure>
+    <figure><img class="zoom" src="images/Figure2_b_roberta_base.png" alt="t-SNE, RoBERTa-base" loading="lazy"><figcaption>(b) RoBERTa-base</figcaption></figure>
+    <figure><img class="zoom" src="images/Figure2_c_bert_proposed.png" alt="t-SNE, BERT adapted with the proposed framework" loading="lazy"><figcaption>(c) BERT + proposed</figcaption></figure>
+    <figure><img class="zoom" src="images/Figure2_d_roberta_proposed.png" alt="t-SNE, RoBERTa adapted with the proposed framework" loading="lazy"><figcaption>(d) RoBERTa + proposed</figcaption></figure>
+  </div>
 </div></section>
 
 <section id="validation"><div class="wrap">
@@ -278,6 +333,7 @@ INPUT_DATA_DIR=/path/to/amazing_stories ./scripts/run_full_pipeline.sh</pre>
 </div></section>
 </main>
 
+<div class="lb" id="lb"><img alt=""></div>
 <footer class="sans"><div class="wrap">
   Code: MIT · Benchmark data and annotations: CC BY 4.0 · Source texts: <i>Amazing Stories</i> (1926–1931), digitised by the <a href="https://archive.org/details/amazingstoriesmagazine">Internet Archive</a>; sentence-level excerpts only.<br>
   © 2025–2026 Sujin Kang · <a href="https://github.com/sjkkang/SF-ProbeEval">github.com/sjkkang/SF-ProbeEval</a>
@@ -287,7 +343,7 @@ INPUT_DATA_DIR=/path/to/amazing_stories ./scripts/run_full_pipeline.sh</pre>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TASK_DESC = {
-  word_content: "Which of five target words (little, great, world, earth, come) does the sentence contain? Probes period and genre vocabulary.",
+  word_content: "Word Contents: from the sentence vector alone, recover which of five frequent corpus words the sentence contains. Probes how much of a sentence's lexical content the embedding preserves.",
   treedepth: "Predict the maximum depth of the sentence's parse tree (5–12). Probes the syntax of vintage prose.",
   bshift: "Has a pair of adjacent words been inverted? O = original, I = inverted.",
   somo: "Has one word been replaced by a semantically odd word? O = original, C = changed.",
@@ -311,8 +367,6 @@ function init(){
     ["0.975", "inter-rater ICC of expert validation"]
   ].map(([v,l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
 
-  const hl = new Set(["15","16","22","23","3"]);
-  $("#topics").innerHTML = SITE.topics.map(t => `<span class="pill${hl.has(t.topic_id)?" hl":""}">${esc(t.topic_id)} · ${esc(t.label)}</span>`).join("");
 
   $("#taskTable").innerHTML = `<thead><tr><th>Task</th><th>File</th><th class="n">Train</th><th class="n">Val.</th><th class="n">Test</th><th class="n">Total</th><th>Labels</th></tr></thead><tbody>` +
     SITE.tasks.map(t => `<tr><td><b>${t.name}</b></td><td class="mono">${t.file}</td><td class="n">${t.splits.tr.toLocaleString()}</td><td class="n">${t.splits.va}</td><td class="n">${t.splits.te}</td><td class="n">${t.n.toLocaleString()}</td><td>${Object.entries(t.labels).map(([k,v])=>`<span class="pill">${esc(k)} · ${v.toLocaleString()}</span>`).join(" ")}</td></tr>`).join("") + "</tbody>";
@@ -352,7 +406,6 @@ function init(){
   $("#pnext").onclick = () => { pstate.p++; renderPairs(); };
   renderPairs();
 
-  document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { press("[data-l]", b); document.querySelectorAll(".abs").forEach(p => p.hidden = p.dataset.lang !== b.dataset.l); });
   $("#copyBib").onclick = () => navigator.clipboard.writeText($("#bib").textContent).then(() => { $("#copyBib").textContent = "Copied"; setTimeout(() => $("#copyBib").textContent = "Copy BibTeX", 1500); });
 }
 
@@ -422,6 +475,75 @@ function drawChart(){
   $("#chart svg").addEventListener("mouseleave", () => tip.style.opacity = 0);
   $("#resTable").innerHTML = `<thead><tr><th>Method</th>${TASKCOLS.map(([,n]) => `<th class="n">${n}</th>`).join("")}</tr></thead><tbody>` +
     rows.map(r => `<tr${mkey(r)==="Proposed"?' class="best"':''}><td>${esc(r.method)}</td>${TASKCOLS.map(([k]) => `<td class="n">${(+r[k]).toFixed(2)}</td>`).join("")}</tr>`).join("") + "</tbody>";
+}
+
+/* lightbox */
+document.querySelectorAll("img.zoom").forEach(im => im.onclick = () => { const lb = $("#lb"); lb.querySelector("img").src = im.src; lb.querySelector("img").alt = im.alt; lb.classList.add("on"); });
+$("#lb").onclick = () => $("#lb").classList.remove("on");
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#lb").classList.remove("on"); });
+
+/* topic map */
+let TM = null, tmSel = new Set(), tmHover = null;
+const FIG2 = [15,16,22,23,3];
+const TCOL = Array.from({length:30}, (_, i) => { const h = Math.round((i * 137.508) % 360); const l = [46, 58, 38][i % 3]; const c = [70, 62, 75][i % 3]; return `hsl(${h} ${c}% ${l}%)`; });
+fetch("data/topic_map.json").then(r => r.json()).then(d => { TM = d; tmInit(); });
+function tmInit(){
+  $("#tmNote").textContent = `${TM.model.assigned.toLocaleString()} paragraphs assigned to ${TM.model.topics} topics (coloured); ${(TM.model.paragraphs - TM.model.assigned).toLocaleString()} further paragraphs belong to no single topic (shown in light grey when ticked).`;
+  const mx = Math.max(...TM.topics.map(t => t.count));
+  $("#tmList").innerHTML = [...TM.topics].sort((a,b) => b.count - a.count).map(t => `<div class="tm-row" data-id="${t.id}"><span class="meta" style="display:flex;align-items:center;gap:5px"><i style="width:10px;height:10px;border-radius:50%;background:${TCOL[t.id]};display:inline-block"></i>${t.id}</span><span>${esc(t.label)}</span><span style="display:flex;align-items:center;gap:4px"><span class="bar" style="width:${Math.max(4, t.count/mx*44)}px"></span><span class="meta">${t.count}</span></span></div>`).join("");
+  document.querySelectorAll(".tm-row").forEach(r => r.onclick = () => tmSelect([+r.dataset.id], false));
+  $("#showNoise").onchange = tmDraw;
+  $("#fig2Sel").onclick = () => tmSelect(FIG2, true);
+  $("#clearSel").onclick = () => { tmSel.clear(); tmDetail(); tmDraw(); };
+  const cv = $("#tmCanvas");
+  cv.addEventListener("mousemove", e => { const p = tmNearest(e); tmHover = p; const tip = $("#tmTip");
+    if (p && p[2] >= 0) { const t = TM.topics[p[2]]; tip.textContent = `Topic ${t.id} · ${t.label}`; tip.style.opacity = 1; const b = $("#tmWrap").getBoundingClientRect(); tip.style.left = Math.min(e.clientX - b.left + 12, b.width - 230) + "px"; tip.style.top = (e.clientY - b.top - 30) + "px"; }
+    else tip.style.opacity = 0; });
+  cv.addEventListener("mouseleave", () => $("#tmTip").style.opacity = 0);
+  cv.addEventListener("click", e => { const p = tmNearest(e); if (p && p[2] >= 0) tmSelect([p[2]], false); });
+  new ResizeObserver(tmDraw).observe($("#tmWrap"));
+  tmSelect([], false);
+}
+function tmSelect(ids, multi){ tmSel = new Set(ids); document.querySelectorAll(".tm-row").forEach(r => r.classList.toggle("sel", tmSel.has(+r.dataset.id))); tmDetail(); tmDraw(); }
+function tmDetail(){
+  if (!tmSel.size) { $("#tmDetail").innerHTML = `<b>30 topics</b><p class="meta">Each colour is one topic; numbers mark topic centres. Select a topic on the map or in the list to see its keywords.</p>`; return; }
+  if (tmSel.size > 1) { $("#tmDetail").innerHTML = `<b>Figure 2 topics</b><p class="meta">${[...tmSel].map(i => `${i} · ${esc(TM.topics[i].label)}`).join("<br>")}</p>`; return; }
+  const t = TM.topics[[...tmSel][0]], mx = t.kw[0][1];
+  $("#tmDetail").innerHTML = `<div class="meta">Topic ${t.id} · ${t.count} paragraphs</div><div style="font-size:18px;font-weight:600;margin:2px 0 8px">${esc(t.label)}</div><div class="meta" style="margin-bottom:4px">Top keywords (c-TF-IDF)</div>` +
+    t.kw.map(([w,v]) => `<div class="kw"><span>${esc(w)}</span><span class="bar" style="width:${v/mx*100}%"></span><span class="meta">${v.toFixed(2)}</span></div>`).join("");
+}
+let tmScale = null;
+function tmDraw(){
+  if (!TM) return;
+  const cv = $("#tmCanvas"), W = cv.clientWidth, H = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+  cv.width = W*dpr; cv.height = H*dpr; const c = cv.getContext("2d"); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+  const P = TM.points, noise = $("#showNoise").checked;
+  const use = noise ? P : P.filter(p => p[2] >= 0);
+  const xs = use.map(p => p[0]), ys = use.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), pad = 18;
+  const k = Math.min((W-2*pad)/(x1-x0), (H-2*pad)/(y1-y0));
+  const ox = (W - (x1-x0)*k)/2, oy = (H - (y1-y0)*k)/2;
+  tmScale = p => [ox + (p[0]-x0)*k, H - (oy + (p[1]-y0)*k)];
+  const css = getComputedStyle(document.documentElement);
+  const base = css.getPropertyValue("--s1").trim(), acc = css.getPropertyValue("--accent").trim(), grey = css.getPropertyValue("--line").trim();
+  const any = tmSel.size > 0;
+  if (noise) { c.fillStyle = grey; for (const p of P) if (p[2] < 0) { const [x,y] = tmScale(p); c.fillRect(x-1,y-1,2,2); } }
+  if (!any) { c.globalAlpha = .75; for (const p of P) if (p[2] >= 0) { const [x,y] = tmScale(p); c.fillStyle = TCOL[p[2]]; c.beginPath(); c.arc(x,y,2.4,0,6.283); c.fill(); } }
+  else {
+    c.globalAlpha = .35; c.fillStyle = grey; for (const p of P) if (p[2] >= 0 && !tmSel.has(p[2])) { const [x,y] = tmScale(p); c.beginPath(); c.arc(x,y,2.2,0,6.283); c.fill(); }
+    c.globalAlpha = .95; for (const p of P) if (tmSel.has(p[2])) { const [x,y] = tmScale(p); c.fillStyle = TCOL[p[2]]; c.beginPath(); c.arc(x,y,3.2,0,6.283); c.fill(); }
+  }
+  c.globalAlpha = 1; c.font = "600 12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif"; c.textAlign = "center";
+  for (const t of TM.topics) { const [x,y] = tmScale([t.cx,t.cy]); const on = tmSel.has(t.id);
+    if (!on && any) continue;
+    const lab = on ? `${t.id} ${t.label}` : String(t.id);
+    const w = c.measureText(lab).width + 10; c.fillStyle = css.getPropertyValue("--surface").trim(); c.strokeStyle = TCOL[t.id]; c.lineWidth = on ? 2 : 1.5;
+    c.beginPath(); c.roundRect ? c.roundRect(x-w/2, y-9, w, 18, 9) : c.rect(x-w/2, y-9, w, 18); c.fill(); c.stroke();
+    c.fillStyle = css.getPropertyValue("--text").trim(); c.fillText(lab, x, y+4); }
+}
+function tmNearest(e){
+  if (!tmScale) return null; const b = $("#tmCanvas").getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top;
+  let best = null, bd = 64; for (const p of TM.points) { if (p[2] < 0) continue; const [x,y] = tmScale(p), d = (x-mx)**2 + (y-my)**2; if (d < bd) { bd = d; best = p; } } return best;
 }
 </script>
 </body>
