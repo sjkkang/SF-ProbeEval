@@ -1,0 +1,27 @@
+# Principal hyperparameters for domain-adaptation training
+# (Kang 2025, Electronics 14(17):3351, Table 1 and Section 3.6)
+common:
+  epochs: 2
+  batch_size: 64
+  temperature: 0.05      # fixed, following SimCSE / DiffCSE
+  seed: 42
+  hardware: "1x NVIDIA A100"
+encoders:
+  bert-base-uncased:
+    learning_rate: 7.0e-6
+    masking_ratio: 0.30
+    lambda: 0.005
+  roberta-base:
+    learning_rate: 1.0e-5
+    masking_ratio: 0.20
+    lambda: 0.005
+llm:
+  model: gpt-4.1-mini
+  temperature: 0.1
+  max_tokens_infill: 150
+  max_tokens_scoring: 10
+  retries: 3
+  request_delay_seconds: 1
+topic_model:
+  method: BERTopic
+  n_topics: 30

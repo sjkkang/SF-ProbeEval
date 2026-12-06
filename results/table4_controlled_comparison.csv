@@ -1,0 +1,7 @@
+encoder,method,word_contents,tree_depth,bshift,somo,coord_inv,average
+BERT,SimCSE,69.43,16.94,64.17,61.33,75.93,57.56
+BERT,DiffCSE,66.57,18.61,70.17,66.00,78.96,60.06
+BERT,Proposed,79.71,18.33,69.67,67.00,80.64,63.07
+RoBERTa,SimCSE,71.14,20.83,47.50,47.00,59.43,49.18
+RoBERTa,DiffCSE,72.00,18.89,52.00,48.17,66.16,51.44
+RoBERTa,Proposed,80.86,13.33,66.67,56.50,74.07,58.29

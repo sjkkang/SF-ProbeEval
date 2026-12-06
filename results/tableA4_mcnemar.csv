@@ -1,0 +1,7 @@
+task,n_test,bert_delta_acc_pp,bert_holm_sig,roberta_delta_acc_pp,roberta_holm_sig
+BShift,600,-0.10,,0.17,
+SOMO,600,0.49,***,0.78,***
+Coord_Inv,594,-0.09,,-0.05,
+TreeDepth,360,0.00,,0.00,
+WordContents,350,0.00,,0.00,
+Micro,2504,0.72,***,0.98,***

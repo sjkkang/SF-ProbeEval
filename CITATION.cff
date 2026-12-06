@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use SF-ProbeEval, please cite the article below."
+title: "SF-ProbeEval: a probing benchmark and LLM-guided domain-adaptation pipeline for pulp-era science fiction"
+type: software
+authors:
+  - family-names: Kang
+    given-names: Sujin
+    affiliation: "Department of English Language and Literature, Kyungpook National University"
+repository-code: "https://github.com/sjkkang/SF-ProbeEval"
+url: "https://sjkkang.github.io/SF-ProbeEval/"
+license: MIT
+version: 1.1.0
+date-released: "2026-12-07"
+keywords:
+  - domain adaptation
+  - contrastive learning
+  - large language models
+  - probing tasks
+  - science fiction
+  - pulp magazines
+  - digital humanities
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Kang
+      given-names: Sujin
+  title: "LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction"
+  journal: "Electronics"
+  volume: 14
+  issue: 17
+  start: 3351
+  year: 2025
+  doi: "10.3390/electronics14173351"
+  publisher:
+    name: MDPI

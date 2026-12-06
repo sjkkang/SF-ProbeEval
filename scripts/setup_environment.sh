@@ -1,16 +1,14 @@
 #!/bin/bash
-"""
-Environment Setup Script for SF-ProbeEval
-
-This script sets up the Python environment and installs all required dependencies
-for the SF-ProbeEval pipeline.
-
-Usage:
-    ./scripts/setup_environment.sh [--dev]
-    
-Options:
-    --dev    Install development dependencies (testing, linting, etc.)
-"""
+# Environment Setup Script for SF-ProbeEval
+#
+# This script sets up the Python environment and installs all required dependencies
+# for the SF-ProbeEval pipeline.
+#
+# Usage:
+#     ./scripts/setup_environment.sh [--dev]
+#
+# Options:
+#     --dev    Install development dependencies (testing, linting, etc.)
 
 set -e  # Exit on any error
 
@@ -62,7 +60,7 @@ pip install -r requirements.txt
 # Install development dependencies if requested
 if [ "$DEV_MODE" = true ]; then
     echo "🔬 Installing development dependencies..."
-    pip install -e ".[dev]"
+    pip install pytest black
 fi
 
 # Download required NLTK data

@@ -1,0 +1,25 @@
+Your task is to rate the similarity of two sentences drawn from early
+20th-century science fiction prose.
+Return a single floating-point score between 0 and 5 inclusive, using
+the rubric below.
+Consider four aspects when judging similarity:
+1. preservation of the core meaning,
+2. retention or plausible substitution of SF devices,
+3. consistency of temporal, spatial, and technological background,
+4. fidelity to key SF topic words.
+Scoring scale:
+5-Sentences are fully equivalent; all important and minor details, SF
+devices, setting, and keywords are preserved.
+4-Sentences are nearly equivalent; only trivial or stylistic details
+differ.
+3-Sentences share the main idea and SF context, but at least one
+important detail (device, setting, or key event) differs.
+2-Sentences are largely different; they share a few minor words or a
+very general SF motif but diverge in key meaning or setting.
+1-Sentences are unrelated in meaning; they share only a broad genre
+topic (both mention ‘space,’ for instance) without common content.
+0-Sentences share no substantive or topical overlap at all.
+Sentence 1: {sentence1}
+Sentence 2: {sentence2}
+Based on the above rubric, **provide only the numerical similarity
+score (0-5)**:

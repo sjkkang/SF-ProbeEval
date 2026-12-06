@@ -1,0 +1,6 @@
+Your task is to rewrite the following early 20th-century science fiction
+sentence by replacing each <mask> token with the most appropriate and
+coherent word to complete the sentence grammatically while preserving
+the style and meaning. If you cannot fill in the blanks, just say None
+as your answer.
+Sentence: "{masked_sentence}"
