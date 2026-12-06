@@ -109,7 +109,7 @@ img.zoom{cursor:zoom-in}
 .tm-canvas{position:relative;height:520px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .tm-canvas canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
 .tm-list{max-height:360px;overflow-y:auto;margin-top:12px;border-top:1px solid var(--line)}
-.tm-row{display:grid;grid-template-columns:28px 1fr 70px;gap:8px;align-items:center;padding:5px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.tm-row{display:grid;grid-template-columns:44px 1fr 70px;gap:8px;align-items:center;padding:5px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
 .tm-row:hover{background:var(--surface-2)}.tm-row.sel{background:var(--accent-soft)}
 .tm-row .bar{height:8px;border-radius:0 4px 4px 0;background:var(--s1)}
 .kw{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
@@ -485,11 +485,12 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") $("#lb").cla
 /* topic map */
 let TM = null, tmSel = new Set(), tmHover = null;
 const FIG2 = [15,16,22,23,3];
+const TCOL = Array.from({length:30}, (_, i) => { const h = Math.round((i * 137.508) % 360); const l = [46, 58, 38][i % 3]; const c = [70, 62, 75][i % 3]; return `hsl(${h} ${c}% ${l}%)`; });
 fetch("data/topic_map.json").then(r => r.json()).then(d => { TM = d; tmInit(); });
 function tmInit(){
   $("#tmNote").textContent = `${TM.model.assigned.toLocaleString()} paragraphs assigned to ${TM.model.topics} topics (coloured); ${(TM.model.paragraphs - TM.model.assigned).toLocaleString()} further paragraphs belong to no single topic (shown in light grey when ticked).`;
   const mx = Math.max(...TM.topics.map(t => t.count));
-  $("#tmList").innerHTML = [...TM.topics].sort((a,b) => b.count - a.count).map(t => `<div class="tm-row" data-id="${t.id}"><span class="meta">${t.id}</span><span>${esc(t.label)}</span><span style="display:flex;align-items:center;gap:4px"><span class="bar" style="width:${Math.max(4, t.count/mx*44)}px"></span><span class="meta">${t.count}</span></span></div>`).join("");
+  $("#tmList").innerHTML = [...TM.topics].sort((a,b) => b.count - a.count).map(t => `<div class="tm-row" data-id="${t.id}"><span class="meta" style="display:flex;align-items:center;gap:5px"><i style="width:10px;height:10px;border-radius:50%;background:${TCOL[t.id]};display:inline-block"></i>${t.id}</span><span>${esc(t.label)}</span><span style="display:flex;align-items:center;gap:4px"><span class="bar" style="width:${Math.max(4, t.count/mx*44)}px"></span><span class="meta">${t.count}</span></span></div>`).join("");
   document.querySelectorAll(".tm-row").forEach(r => r.onclick = () => tmSelect([+r.dataset.id], false));
   $("#showNoise").onchange = tmDraw;
   $("#fig2Sel").onclick = () => tmSelect(FIG2, true);
@@ -501,11 +502,11 @@ function tmInit(){
   cv.addEventListener("mouseleave", () => $("#tmTip").style.opacity = 0);
   cv.addEventListener("click", e => { const p = tmNearest(e); if (p && p[2] >= 0) tmSelect([p[2]], false); });
   new ResizeObserver(tmDraw).observe($("#tmWrap"));
-  tmSelect([15], false);
+  tmSelect([], false);
 }
 function tmSelect(ids, multi){ tmSel = new Set(ids); document.querySelectorAll(".tm-row").forEach(r => r.classList.toggle("sel", tmSel.has(+r.dataset.id))); tmDetail(); tmDraw(); }
 function tmDetail(){
-  if (!tmSel.size) { $("#tmDetail").innerHTML = `<p class="meta">Select a topic.</p>`; return; }
+  if (!tmSel.size) { $("#tmDetail").innerHTML = `<b>30 topics</b><p class="meta">Each colour is one topic; numbers mark topic centres. Select a topic on the map or in the list to see its keywords.</p>`; return; }
   if (tmSel.size > 1) { $("#tmDetail").innerHTML = `<b>Figure 2 topics</b><p class="meta">${[...tmSel].map(i => `${i} · ${esc(TM.topics[i].label)}`).join("<br>")}</p>`; return; }
   const t = TM.topics[[...tmSel][0]], mx = t.kw[0][1];
   $("#tmDetail").innerHTML = `<div class="meta">Topic ${t.id} · ${t.count} paragraphs</div><div style="font-size:18px;font-weight:600;margin:2px 0 8px">${esc(t.label)}</div><div class="meta" style="margin-bottom:4px">Top keywords (c-TF-IDF)</div>` +
@@ -527,15 +528,16 @@ function tmDraw(){
   const base = css.getPropertyValue("--s1").trim(), acc = css.getPropertyValue("--accent").trim(), grey = css.getPropertyValue("--line").trim();
   const any = tmSel.size > 0;
   if (noise) { c.fillStyle = grey; for (const p of P) if (p[2] < 0) { const [x,y] = tmScale(p); c.fillRect(x-1,y-1,2,2); } }
-  c.globalAlpha = any ? .28 : .7; c.fillStyle = base;
-  for (const p of P) if (p[2] >= 0 && !tmSel.has(p[2])) { const [x,y] = tmScale(p); c.beginPath(); c.arc(x,y,2.2,0,6.283); c.fill(); }
-  c.globalAlpha = .95; c.fillStyle = acc;
-  for (const p of P) if (tmSel.has(p[2])) { const [x,y] = tmScale(p); c.beginPath(); c.arc(x,y,3.2,0,6.283); c.fill(); }
+  if (!any) { c.globalAlpha = .75; for (const p of P) if (p[2] >= 0) { const [x,y] = tmScale(p); c.fillStyle = TCOL[p[2]]; c.beginPath(); c.arc(x,y,2.4,0,6.283); c.fill(); } }
+  else {
+    c.globalAlpha = .35; c.fillStyle = grey; for (const p of P) if (p[2] >= 0 && !tmSel.has(p[2])) { const [x,y] = tmScale(p); c.beginPath(); c.arc(x,y,2.2,0,6.283); c.fill(); }
+    c.globalAlpha = .95; for (const p of P) if (tmSel.has(p[2])) { const [x,y] = tmScale(p); c.fillStyle = TCOL[p[2]]; c.beginPath(); c.arc(x,y,3.2,0,6.283); c.fill(); }
+  }
   c.globalAlpha = 1; c.font = "600 12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif"; c.textAlign = "center";
   for (const t of TM.topics) { const [x,y] = tmScale([t.cx,t.cy]); const on = tmSel.has(t.id);
     if (!on && any) continue;
     const lab = on ? `${t.id} ${t.label}` : String(t.id);
-    const w = c.measureText(lab).width + 10; c.fillStyle = css.getPropertyValue("--surface").trim(); c.strokeStyle = on ? acc : grey;
+    const w = c.measureText(lab).width + 10; c.fillStyle = css.getPropertyValue("--surface").trim(); c.strokeStyle = TCOL[t.id]; c.lineWidth = on ? 2 : 1.5;
     c.beginPath(); c.roundRect ? c.roundRect(x-w/2, y-9, w, 18, 9) : c.rect(x-w/2, y-9, w, 18); c.fill(); c.stroke();
     c.fillStyle = css.getPropertyValue("--text").trim(); c.fillText(lab, x, y+4); }
 }
