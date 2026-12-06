@@ -12,7 +12,7 @@ Public research release accompanying Kang (2025), *Electronics* 14(17):3351.
 - `results/`: article Tables 3, 4, A2, A4 and A5 as CSV.
 - `docs/images/Figure2_tsne.png`: embedding figure of the article.
 - `scripts/build_site_data.py`: regenerates the site data from the repository files.
-- `LICENSE` (code, MIT), `LICENSE-DATA.md` (data, CC BY 4.0), `CITATION.cff`, `requirements.txt`, `.gitignore`.
+- `LICENSE` (code, MIT), `LICENSE-DATA.md` (data, CC BY 4.0), `CITATION.cff`, `.zenodo.json`, `requirements.txt`, `.gitignore`.
 
 ### Changed
 - README rewritten as a research overview with figures, results and citation.
