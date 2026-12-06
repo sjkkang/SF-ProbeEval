@@ -1,22 +1,20 @@
 #!/bin/bash
-"""
-Full SF-ProbeEval Pipeline Runner
-
-This script runs the complete SF-ProbeEval pipeline:
-1. Data extraction and preprocessing
-2. Topic modeling  
-3. Text masking and pair generation
-4. Quality filtering
-5. Expert annotation dataset creation
-
-Usage:
-    ./scripts/run_full_pipeline.sh [OPTIONS]
-    
-Environment Variables:
-    INPUT_DATA_DIR: Directory containing raw Amazing Stories files
-    OUTPUT_DIR: Directory for pipeline outputs (default: outputs/)
-    SAMPLES: Number of expert annotation samples (default: 250)
-"""
+# Full SF-ProbeEval Pipeline Runner
+#
+# This script runs the complete SF-ProbeEval pipeline:
+# 1. Data extraction and preprocessing
+# 2. Topic modeling
+# 3. Text masking and pair generation
+# 4. Quality filtering
+# 5. Expert annotation dataset creation
+#
+# Usage:
+#     ./scripts/run_full_pipeline.sh [OPTIONS]
+#
+# Environment Variables:
+#     INPUT_DATA_DIR: Directory containing raw Amazing Stories files
+#     OUTPUT_DIR: Directory for pipeline outputs (default: outputs/)
+#     SAMPLES: Number of expert annotation samples (default: 250)
 
 set -e  # Exit on any error
 

@@ -1,252 +1,158 @@
-# SF-ProbeEval: Science Fiction Text Probing Evaluation Dataset
+# SF-ProbeEval
 
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+**A probing benchmark and LLM-guided domain-adaptation pipeline for pulp-era science fiction**
 
+[![Article DOI](https://img.shields.io/badge/Electronics-10.3390%2Felectronics14173351-1f6feb.svg)](https://doi.org/10.3390/electronics14173351)
+[![Project site](https://img.shields.io/badge/site-sjkkang.github.io%2FSF--ProbeEval-2ea44f.svg)](https://sjkkang.github.io/SF-ProbeEval/)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-yellow.svg)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
 
-A comprehensive evaluation dataset and pipeline for probing language model understanding of science fiction narratives through topic modeling, text infilling, and expert annotation.
+This repository accompanies
 
-## 🌟 Overview
+> Kang, Sujin. 2025. “LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction.” *Electronics* 14 (17): 3351. https://doi.org/10.3390/electronics14173351
 
-SF-ProbeEval provides:
+It releases **SF-ProbeEval**, the first probing benchmark for sentence representations of early 20th-century science-fiction prose, together with the topic-modelling, masking, pair-generation and filtering pipeline, the LLM prompts, the training configuration, the expert-validation set, and the result tables of the article.
 
-- **📚 Text Processing Pipeline**: Advanced topic modeling and paragraph segmentation for science fiction stories
-- **🎭 Text Infilling System**: Masked language modeling for narrative coherence evaluation  
-- **👨‍💼 Expert Annotations**: Human-annotated dataset with 250 carefully curated samples
-- **📊 Evaluation Metrics**: Comprehensive scoring system for generated text quality
+**Interactive site:** https://sjkkang.github.io/SF-ProbeEval/ (task explorer, results, human validation, pipeline).
 
-## 🚀 Quick Start
+---
 
-### Installation
+## Overview
+
+Pre-trained encoders such as BERT and RoBERTa lose accuracy on specialised text collections whose vocabulary, style and semantic relations differ from general-domain data. Pulp-era science fiction, the stories of *Amazing Stories* (1926–1931), is such a collection: period lexicon (*ray*, *apparatus*, *space-ship*), elaborate syntax, and OCR-borne orthography.
+
+The framework adapts an encoder in **two training epochs** by combining
+
+1. **Topic-aware masking.** BERTopic (30 topics) identifies domain-critical terms; sentences are masked with *single-keyword*, *multiple-keyword* or *partial-keyword* strategies.
+2. **LLM-guided reconstruction and graded similarity.** GPT-4.1-mini fills the masks and scores each original/reconstructed pair on a 0–5 rubric.
+3. **Weighted contrastive learning.** The graded score weights the contrastive objective, combined with a replaced-token-detection (RTD) loss: `L = L_contrast + λ · L_RTD`.
+
+![Workflow](docs/images/Figure1_workflow.png)
+*Figure 1. (A) LLM-guided contrastive pair generation from the domain corpus. (B) Weighted contrastive learning with RTD.*
+
+## The benchmark
+
+Five SentEval-style probing tasks built from the corpus, generated automatically and validated by three specialists in English literature (each item checked by at least two).
+
+| Task | What it probes | Classes | Test *N* |
+|---|---|---:|---:|
+| **Word Contents** | period and SF vocabulary | 5 | 350 |
+| **Tree Depth** | syntactic depth of vintage prose (depth 5–12) | 8 | 360 |
+| **BShift** | sensitivity to local word-order inversion | 2 | 600 |
+| **SOMO** | semantic odd-man-out in SF contexts | 2 | 600 |
+| **Coord_Inv** | inversion of coordinate clauses | 2 | 594 |
+
+Splits, label distributions, construction and licence: **[DATA_CARD.md](DATA_CARD.md)**.
+
+```text
+# data/Probing Task Set/bshift.txt   (split \t label \t sentence)
+tr	O	It was the chemistry and physics lab .
+```
+
+## Main results
+
+Probing accuracy (%) on SF-ProbeEval (article Table 3; `results/table3_main_comparison.csv`).
+
+| Encoder | Method | Word Cont. | Tree Depth | BShift | SOMO | Coord_Inv | **Avg** |
+|---|---|---:|---:|---:|---:|---:|---:|
+| BERT | BERT-base | 47.14 | **19.72** | 67.50 | 63.33 | 79.80 | 55.50 |
+| | SimCSE | 71.43 | 17.78 | 64.17 | 59.50 | 69.87 | 56.55 |
+| | DiffCSE | 73.71 | 13.33 | 62.67 | 61.67 | 67.17 | 55.71 |
+| | **Proposed** | **79.71** | 18.33 | **69.67** | **67.00** | **80.64** | **63.07** |
+| RoBERTa | RoBERTa-base | 56.00 | **20.00** | **67.17** | 55.17 | 72.90 | 54.25 |
+| | SimCSE | 74.86 | 13.89 | 48.33 | **60.67** | 48.99 | 49.35 |
+| | DiffCSE | 78.29 | 15.28 | 53.33 | 58.33 | 51.52 | 51.35 |
+| | **Proposed** | **80.86** | 13.33 | 66.67 | 56.50 | **74.07** | **58.29** |
+
+- With identical training data (Table 4, `results/table4_controlled_comparison.csv`) the proposed method exceeds SimCSE / DiffCSE by **+5.51 / +3.01** points (BERT) and **+9.11 / +6.85** points (RoBERTa).
+- Micro-averaged gains over the original encoders are significant for both architectures (McNemar exact test, *p* < 0.001; Holm–Bonferroni per task; `results/tableA4_mcnemar.csv`).
+- Training cost: 2 epochs, batch 64, one A100 GPU; LLM pre-processing for the 35,000-sentence corpus ≈ USD 2.
+
+![t-SNE](docs/images/Figure2_tsne.png)
+*Figure 2. t-SNE of sentence embeddings for five BERTopic clusters (Neptunian Cataclysm, Scientific Crime Trial, Carnivorous Creatures, Rocket Propulsion Engineering, Court Rituals). Top: original encoders; bottom: adapted with the proposed framework.*
+
+## Human validation of the LLM supervision
+
+250 sentence pairs (50 per score level) were rated by three experts on the same 0–5 rubric (`data/expert_annotations/`, `results/tableA5_human_validation.csv`).
+
+| Statistic | Value |
+|---|---|
+| Inter-rater ICC(2,k) | 0.975 |
+| Krippendorff's α (interval / ordinal) | 0.929 / 0.918 |
+| GPT-4.1-mini vs expert mean, Pearson *r* [95% CI] | 0.607 [0.522, 0.680] |
+| Spearman ρ [95% CI] | 0.638 [0.561, 0.704] |
+| MAE / RMSE / mean bias (GPT − expert) | 0.987 / 1.343 / −0.347 |
+
+## Repository structure
+
+```text
+SF-ProbeEval/
+├── data/
+│   ├── Probing Task Set/            # five probing tasks (SentEval format)
+│   └── expert_annotations/          # 250-pair validation set
+├── src/
+│   ├── sf_topic_pipeline/           # extraction, topic modelling, masking, pairs, infilling, filtering
+│   └── evaluation/                  # expert-annotation sampling
+├── prompts/                         # GPT-4.1-mini infilling and similarity-scoring prompts (Appendix A.1)
+├── configs/training.yaml            # hyperparameters (Table 1, Section 3.6)
+├── results/                         # Tables 3, 4, A2, A4, A5 as CSV
+├── scripts/                         # environment setup, full pipeline, topic analysis
+├── docs/                            # project site (GitHub Pages) and figures
+├── DATA_CARD.md  CITATION.cff  CHANGELOG.md
+└── LICENSE (code, MIT)  LICENSE-DATA.md (data, CC BY 4.0)
+```
+
+## Reproducing the pipeline
 
 ```bash
-# Clone the repository
 git clone https://github.com/sjkkang/SF-ProbeEval.git
 cd SF-ProbeEval
-
-# Setup environment and install dependencies
-./scripts/setup_environment.sh
-
-# Activate virtual environment
+./scripts/setup_environment.sh          # venv + requirements + NLTK/spaCy data
 source venv/bin/activate
-```
 
-### Run the Full Pipeline
+# Full pipeline: extraction → topic modelling → masking → pairs → filtering → expert sample
+INPUT_DATA_DIR=/path/to/amazing_stories ./scripts/run_full_pipeline.sh
 
-```bash
-# Run complete SF-ProbeEval pipeline
-./scripts/run_full_pipeline.sh
-
-# Or run individual steps
+# Or step by step
 python -m src.sf_topic_pipeline.topic_modeling --help
-python -m src.evaluation.create_expert_annotations --help
+python -m src.sf_topic_pipeline.topic_masking --help
+python -m src.sf_topic_pipeline.pair_generation --help
+python -m src.sf_topic_pipeline.filter_pairs --help
 ```
 
-### Create Expert Annotations
+The raw stories are not redistributed; they can be obtained from the Internet Archive's [*Amazing Stories* collection](https://archive.org/details/amazingstoriesmagazine). LLM calls use the prompts in `prompts/` with the settings in `configs/training.yaml` (model GPT-4.1-mini, temperature 0.1, 3 retries).
 
-```bash
-# Generate expert annotation dataset
-python -m src.evaluation.create_expert_annotations \
-    --input data/processed/final_pairs_cleaned.csv \
-    --samples 250 \
-    --output-dir data/expert_annotations/
+**Probing evaluation.** The task files can be read directly by SentEval's probing classes (`split \t label \t sentence`). Classifiers are trained on `tr`, tuned on `va`, and accuracy is reported on `te`.
+
+### Pre-processing settings (for topic modelling only)
+
+Lower-casing, NLTK stop-word removal, WordNet lemmatisation, minimum word length 3, ≥ 70% alphabetic characters per paragraph, contraction expansion, and normalisation of archaic hyphenation (*to-morrow* → *tomorrow*). Sentences used for contrastive training keep their original orthography.
+
+## Extensions in progress
+
+The framework and benchmark are being extended along the directions set out in the article's conclusion: confidence-aware weighting from multiple LLM judgements, open-weight LLM scoring, and transfer from fiction to other registers of the same magazines (readers' letters and editorial replies) within ongoing research on pulp-magazine culture. Updates will be released here with new versions.
+
+## Citation
+
+```bibtex
+@article{kang2025sfprobeeval,
+  author  = {Kang, Sujin},
+  title   = {{LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction}},
+  journal = {Electronics},
+  volume  = {14},
+  number  = {17},
+  pages   = {3351},
+  year    = {2025},
+  doi     = {10.3390/electronics14173351}
+}
 ```
 
-## 📊 Dataset
+GitHub's “Cite this repository” button uses [`CITATION.cff`](CITATION.cff).
 
-### Domain-Specific Corpus Construction
+## Licence
 
-This research employs a curated collection of early 20th-century science fiction texts to demonstrate the effectiveness of the proposed framework under challenging adaptation scenarios. The dataset comprises **531 documents** with approximately **18,618 text segments** and an estimated **35,000 distinct sentences** after comprehensive preprocessing and quality control. 
+Code: [MIT](LICENSE). Benchmark data, annotations and result tables: [CC BY 4.0](LICENSE-DATA.md). The benchmark contains sentence-level excerpts from *Amazing Stories* (1926–1931) as digitised by the Internet Archive; no complete stories are redistributed.
 
-The corpus represents a domain characterized by:
-- **🔬 Specialized Vocabulary**: Scientific and technical terminology unique to SF narratives
-- **✍️ Distinctive Stylistic Conventions**: Period-specific writing patterns and narrative structures  
-- **🧠 Domain-Specific Semantic Relationships**: Complex thematic and conceptual associations
-- **📈 Resource-Constrained Conditions**: Ideal testbed for domain adaptation methodologies
+## Contact
 
-### SF-ProbeEval: A Domain-Specific Probing Benchmark
-
-To evaluate embedding quality in early science fiction texts, this research constructs **SF-ProbeEval**, a specialized benchmark comprising **five probing tasks** tailored to pulp-era linguistic patterns. Each task contains **1000 test items** derived from the specialized domain corpus, capturing the unique challenges of historical science fiction text understanding. 
-
-SF-ProbeEval provides the **first standardized benchmark** for assessing sentence embedding quality in early 20th-century science fiction texts, addressing the gap in domain-specific evaluation frameworks for historical literary corpora.
-
-#### Construction Methodology
-SF-ProbeEval construction follows a **two-stage process**:
-1. **Automated Generation**: Rule-based algorithms and domain-specific linguistic patterns
-2. **Expert Validation**: Three experts from Department of English Language and Literature
-   - Focus on linguistic accuracy, difficulty appropriateness, and artifact elimination
-   - Independent evaluation by at least two reviewers per test item
-   - Disagreements resolved through consensus-building
-
-#### Probing Tasks
-
-| Task | Description |
-|------|-------------|
-| **Word Contents** | Identify science fiction terminology and archaic vocabulary, evaluating adaptation to period-specific lexicons including scientific devices, astronomical terms, and technological concepts from pulp-era narratives |
-| **Tree Depth** | Predict syntactic complexity levels in vintage prose, assessing understanding of elaborate sentence constructions characteristic of 1920s-1930s science fiction writing styles |
-| **BShift (Bigram Shift)** | Detect local syntactic perturbations in period-appropriate word sequences, measuring sensitivity to historical word order patterns and archaic grammatical structures |
-| **SOMO (Semantic Odd Man Out)** | Identify semantic anomalies within science fiction contexts, evaluating understanding of genre-specific relationships including scientific speculation and technological innovation concepts |
-| **Coord_Inv (Coordinate Inversion)** | Detect structural modifications in complex vintage sentences, assessing comprehension of elaborate discourse patterns typical of early science fiction literary style |
-
-### Probing Task Dataset
-- **🎯 Purpose**: Evaluating language model understanding of science fiction narratives
-- **📚 Source**: Amazing Stories magazine corpus (1926+)
-- **🔍 Task Types**: 5 specialized probing tasks (1000 items each)
-- **📊 Format**: Domain-specific linguistic pattern evaluation
-
-### Expert Annotations (Contrastive Learning Validation)
-- **🎯 Purpose**: Quality validation for contrastive learning dataset
-- **📋 Size**: 250 text pairs with balanced score distribution
-- **🎯 Score Range**: 1-5 (integer scores, equal stratification)
-- **🔍 Quality**: Multi-stage filtering for completeness and coherence
-- **📈 Balance**: 50 samples per score level (1-5)
-
-### Dataset Statistics
-| Component | Count | Description |
-|-----------|-------|-------------|
-| **Raw Corpus** | 531 documents | Early 20th-century SF texts |
-| **Text Segments** | ~18,618 | Processed paragraph units |
-| **Distinct Sentences** | ~35,000 | After preprocessing & QC |
-| **Probing Pairs** | Variable | Language model evaluation |
-| **Expert Annotations** | 250 | Contrastive learning validation |
-
-### Filtering Statistics
-| Metric | Value |
-|--------|-------|
-| Total Expert Samples | 250 |
-| Score Distribution | Equal (50 per score 1-5) |
-| Filtering Applied | 7.7% samples removed |
-| Quality Criteria | Completeness + coherence |
-
-### Sample Data Format
-```csv
-sample_id,original_text,modified_text,score,expert_score,expert_comments,annotation_date,annotator_id
-1,"His impression of the method...","His impression of the method...",4.0,,,, 
-```
-
-## 🏗️ Architecture
-
-<!-- Replace with your custom architecture diagram -->
-![SF-ProbeEval Architecture](docs/images/Figure1_workflow.png)
-
-<!-- Alternative: Keep mermaid diagram as backup -->
-<details>
-<summary>View Text-based Architecture Diagram</summary>
-
-```mermaid
-graph LR
-    A[Raw Stories] --> B[Data Extraction]
-    B --> C[Topic Modeling] 
-    C --> D[Text Masking]
-    D --> E[Pair Generation]
-    E --> F[Text Infilling]
-    F --> G[Quality Filtering]
-    G --> H[Expert Annotations]
-```
-</details>
-
-### Pipeline Components
-
-1. **📝 Data Extraction** (`data_extraction.py`)
-   - HTML story extraction and metadata parsing
-   - Paragraph segmentation and deduplication
-   - Train/dev/test splits generation
-
-2. **🧠 Topic Modeling** (`topic_modeling.py`)
-   - Enhanced preprocessing with UMAP + HDBSCAN
-   - Balanced topic discovery with quality metrics
-   - Coherence-based evaluation
-
-3. **🎭 Text Masking** (`topic_masking.py`) 
-   - Topic-aware masking strategies
-   - Context-preserving token selection
-   - Multiple masking patterns
-
-4. **👥 Pair Generation** (`pair_generation.py`)
-   - Systematic text pair creation
-   - Quality-based filtering
-   - Similarity scoring
-
-5. **🔤 Text Infilling** (`infill.py`)
-   - Transformer-based text completion
-   - Multiple model support (T5, BERT, etc.)
-   - Confidence scoring
-
-6. **🧹 Quality Control** (`filter_pairs.py`)
-   - Multi-criteria filtering
-   - Deduplication by similarity scores
-   - Length and completeness validation
-
-## 📚 Repository Structure
-
-```
-SF-ProbeEval/
-├── src/                          # Source code
-│   ├── sf_topic_pipeline/        # Core pipeline modules
-│   └── evaluation/               # Evaluation tools
-├── data/                         # Datasets and annotations
-│   ├── raw/                      # Original story files
-│   ├── processed/                # Processed datasets  
-│   └── expert_annotations/       # Human annotation data
-├── scripts/                      # Utility and run scripts
-├── notebooks/                    # Analysis notebooks
-├── configs/                      # Configuration files
-├── tests/                        # Unit tests
-└── docs/                         # Documentation
-```
-
-## 🔬 Reproducibility
-
-### Preprocessing Configuration
-```python
-PreprocessConfig(
-    lowercase=True,                    # Convert to lowercase
-    remove_stopwords=True,             # Remove NLTK English stopwords
-    lemmatize=True,                    # WordNet lemmatization
-    min_word_length=3,                 # Minimum 3 characters per word
-    min_alpha_ratio=0.7,              # 70% alphabetic characters required
-    normalize_contractions=True,       # "won't" → "will not"
-    normalize_hyphens=True             # "to-morrow" → "tomorrow"
-)
-```
-
-### Quality Filtering Criteria
-- ❌ **Error Patterns**: Remove "Answer:", "Sentence:" prefixes
-- ❌ **Structural Text**: Filter "CHAPTER" headers and metadata  
-- ❌ **Incomplete Text**: Remove single words or very short content
-- ❌ **Invalid Format**: Ensure proper text pair structure
-- ✅ **Length Validation**: 10+ characters and 3+ words minimum
-
-### Deduplication Strategy
-- **Primary Key**: `pair_id` deduplication
-- **Similarity Metrics**: Semantic + lexical + structural scoring
-
-## 📈 Results & Evaluation
-
-### Model Performance
-- **Topic Coherence**:  Scores with enhanced preprocessing
-- **Quality Improvement**: ~7.7% noise reduction through filtering
-- **Expert Agreement**: Balanced annotation distribution achieved
-
-### Key Findings
-1. **Enhanced Preprocessing**: Significant improvement in topic coherence
-2. **Quality Filtering**: Effective noise reduction without bias
-3. **Expert Validation**: Consistent annotation quality across score ranges
-
-
-### Development Setup
-```bash
-# Install development dependencies
-./scripts/setup_environment.sh --dev
-
-# Run tests
-pytest tests/
-
-# Format code
-black src/ tests/
-```
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
+Sujin Kang, Department of English Language and Literature, Kyungpook National University — kangsujin@knu.ac.kr

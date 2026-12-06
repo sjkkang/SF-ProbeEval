@@ -1,0 +1,11 @@
+metric,value,ci95_low,ci95_high,note
+icc_2k,0.975,,,inter-rater reliability of three experts (average measures)
+krippendorff_alpha_interval,0.929,,,
+krippendorff_alpha_ordinal,0.918,,,
+krippendorff_alpha_nominal,0.640,,,
+pearson_r_gpt_vs_expert_mean,0.607,0.522,0.680,Fisher z; p < 0.001
+spearman_rho_gpt_vs_expert_mean,0.638,0.561,0.704,inverse-sine transform; p < 0.001
+mae,0.987,,,
+rmse,1.343,,,
+mean_bias_gpt_minus_expert,-0.347,,,
+n_pairs,250,,,

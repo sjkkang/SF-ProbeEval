@@ -59,7 +59,9 @@ with open(result_dir / "texts_clean.json", "r", encoding="utf-8") as f:
 
 # 원본 문서 로드 (처음 몇 개만)
 import json
-with open("/Users/sujinkkang/Dropbox/Amazing Stories Project/output/processed_stories_by_paragraph.json", "r", encoding="utf-8") as f:
+import os
+paragraph_json = os.environ.get("SF_PARAGRAPH_JSON", "output/processed_stories_by_paragraph.json")
+with open(paragraph_json, "r", encoding="utf-8") as f:
     original_docs = json.load(f)
 
 for topic_id in range(min(3, len(topic_info))):
