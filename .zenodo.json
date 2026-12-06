@@ -1,15 +1,36 @@
 {
-  "title": "SF-ProbeEval: a probing benchmark and LLM-guided domain-adaptation pipeline for pulp-era science fiction",
+  "title": "SF-ProbeEval: benchmark, code and data for \"LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction\" (Electronics 2025, 14(17), 3351)",
   "upload_type": "software",
   "creators": [
-    {"name": "Kang, Sujin", "affiliation": "Kyungpook National University"}
+    {
+      "name": "Kang, Sujin",
+      "affiliation": "Kyungpook National University"
+    }
   ],
   "description": "<p>Benchmark, code and result tables accompanying Kang, S. (2025). LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction. <i>Electronics</i> 14(17), 3351. https://doi.org/10.3390/electronics14173351</p><p>SF-ProbeEval comprises five SentEval-style probing tasks (Word Contents, Tree Depth, BShift, SOMO, Coord_Inv; 8,400 items) built from <i>Amazing Stories</i> (1926–1931) and validated by experts, a 250-pair expert-annotation set for LLM similarity scores, the topic-aware masking and pair-generation pipeline, LLM prompts, training configuration, and the article's result tables. Project site: https://sjkkang.github.io/SF-ProbeEval/</p>",
   "license": "MIT",
-  "keywords": ["domain adaptation", "contrastive learning", "large language models", "probing tasks", "science fiction", "pulp magazines", "Amazing Stories", "digital humanities"],
+  "keywords": [
+    "domain adaptation",
+    "contrastive learning",
+    "large language models",
+    "probing tasks",
+    "science fiction",
+    "pulp magazines",
+    "Amazing Stories",
+    "digital humanities"
+  ],
   "related_identifiers": [
-    {"identifier": "10.3390/electronics14173351", "relation": "isSupplementTo", "scheme": "doi", "resource_type": "publication-article"},
-    {"identifier": "https://sjkkang.github.io/SF-ProbeEval/", "relation": "isDocumentedBy", "scheme": "url"}
+    {
+      "identifier": "10.3390/electronics14173351",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://sjkkang.github.io/SF-ProbeEval/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
   ],
   "language": "eng",
   "access_right": "open"

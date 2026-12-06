@@ -1,19 +1,37 @@
-# SF-ProbeEval
+# LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction
 
-**A probing benchmark and LLM-guided domain-adaptation pipeline for pulp-era science fiction**
+**Sujin Kang** · Department of English Language and Literature, Kyungpook National University<br>
+*Electronics* **2025**, 14(17), 3351 · Published 22 August 2025 · Open access (CC BY 4.0)
 
 [![Article DOI](https://img.shields.io/badge/Electronics-10.3390%2Felectronics14173351-1f6feb.svg)](https://doi.org/10.3390/electronics14173351)
 [![Project site](https://img.shields.io/badge/site-sjkkang.github.io%2FSF--ProbeEval-2ea44f.svg)](https://sjkkang.github.io/SF-ProbeEval/)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-yellow.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
 
-This repository accompanies
+**SF-ProbeEval** is the benchmark, code and data repository of this article. It releases the first probing benchmark for sentence representations of early 20th-century science-fiction prose, together with the topic-modelling, masking, pair-generation and filtering pipeline, the LLM prompts, the training configuration, the expert-validation set, and the result tables.
 
-> Kang, Sujin. 2025. “LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction.” *Electronics* 14 (17): 3351. https://doi.org/10.3390/electronics14173351
+**Project site:** https://sjkkang.github.io/SF-ProbeEval/ (benchmark explorer, interactive results, human validation, pipeline)
 
-It releases **SF-ProbeEval**, the first probing benchmark for sentence representations of early 20th-century science-fiction prose, together with the topic-modelling, masking, pair-generation and filtering pipeline, the LLM prompts, the training configuration, the expert-validation set, and the result tables of the article.
+## Abstract
 
-**Interactive site:** https://sjkkang.github.io/SF-ProbeEval/ (task explorer, results, human validation, pipeline).
+Domain adaptation of pre-trained language models remains challenging, especially for specialized text collections that include distinct vocabularies and unique semantic structures. Existing contrastive learning methods frequently rely on generic masking techniques and coarse-grained similarity measures, which limit their ability to capture fine-grained, domain-specific linguistic nuances. This paper proposes an enhanced domain adaptation framework by integrating weighted contrastive learning guided by large language model (LLM) feedback and a novel topic-aware masking strategy. Specifically, topic modeling is utilized to systematically identify semantically crucial domain-specific terms, enabling the creation of meaningful contrastive pairs through three targeted masking strategies: single-keyword, multiple-keyword, and partial-keyword masking. Each masked sentence undergoes LLM-guided reconstruction, accompanied by graduated similarity assessments that serve as continuous, fine-grained supervision signals. Experiments conducted on an early 20th-century science fiction corpus demonstrate that the proposed approach consistently outperforms existing baselines, such as SimCSE and DiffCSE, across multiple linguistic probing tasks within the newly introduced SF-ProbeEval benchmark. Furthermore, the proposed method achieves these performance improvements with significantly reduced computational requirements, highlighting its practical applicability for efficient and interpretable adaptation of language models to specialized domains.
+
+**Keywords:** domain adaptation; contrastive learning; large language models; efficient AI; model optimization; neural networks; computational efficiency
+
+<details>
+<summary><b>국문 요약</b></summary>
+
+사전학습 언어모델을 특수한 텍스트 집합에 적응시키기 위해, 토픽 모델링으로 도메인 핵심어를 찾아 마스킹하고(단일·복수·부분 키워드), 대규모 언어모델이 복원한 문장과 원문의 유사도를 0–5점으로 평가하게 하여 그 점수를 대조학습의 가중치로 사용하는 프레임워크를 제안한다. 1926–1931년 『어메이징 스토리즈』 코퍼스로 구축한 최초의 펄프 SF 탐침 벤치마크 SF-ProbeEval에서, 제안 방법은 2 epoch의 학습만으로 SimCSE·DiffCSE를 일관되게 앞섰다(평균 BERT 63.07%, RoBERTa 58.29%). 전문가 3인의 검증(ICC 0.975)으로 LLM 감독 신호의 타당성을 확인했다.
+
+</details>
+
+## Highlights
+
+- **SF-ProbeEval**: five expert-validated probing tasks (8,400 items) for pulp-era science fiction, the first benchmark of its kind.
+- **Topic-aware masking + graded LLM supervision**: BERTopic selects domain-critical words; GPT-4.1-mini reconstructs and scores each pair (0–5), and the score weights the contrastive loss.
+- **Efficient**: two training epochs on one GPU; about USD 2 of LLM calls for a 35,000-sentence corpus.
+- **Consistent gains** over SimCSE and DiffCSE for both BERT (63.07% average) and RoBERTa (58.29%), with significant micro-average improvements (*p* < 0.001).
+- **Validated supervision**: three experts, ICC(2,k) = 0.975; GPT–expert *r* = 0.607.
 
 ---
 
@@ -29,6 +47,23 @@ The framework adapts an encoder in **two training epochs** by combining
 
 ![Workflow](docs/images/Figure1_workflow.png)
 *Figure 1. (A) LLM-guided contrastive pair generation from the domain corpus. (B) Weighted contrastive learning with RTD.*
+
+**Masking strategies** (article Appendix A.2)
+
+| Strategy | Original | Masked |
+|---|---|---|
+| Single keyword | At least, I have employed a **ray** destructive to haemoglobin—the red blood cells. | …employed a `<mask>` destructive to haemoglobin… |
+| Multiple keywords | The **orbit** of this **planet** was assuredly interior to the orbit of the earth … has any **satellite** at all. | The `<mask>` of this `<mask>` … has any `<mask>` at all. |
+| Partial keyword | in four great cones, or **space-ships**, to establish themselves upon earth. | …or `<mask>`ships, to establish… |
+
+**Graded LLM similarity** (article Table A1)
+
+| Original | LLM reconstruction | Score |
+|---|---|:-:|
+| We established ourselves with our **apparatus** in a building… | …with our **equipment** in a building… | 5 |
+| They wouldn't have the **information** to give the Hans… | They wouldn't have the **technology** to give the Hans… | 4 |
+| The **gas** for this purpose is drawn from a hole tapped through the cliff. | The **pipe** for this purpose is drawn… | 3 |
+| Suppose a great **star** from outside should come into the **solar system**? | Suppose a great **ship** from outside should come into the **harbor**? | 2 |
 
 ## The benchmark
 
