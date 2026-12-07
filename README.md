@@ -4,6 +4,7 @@
 *Electronics* **2025**, 14(17), 3351 · Published 22 August 2025 · Open access (CC BY 4.0)
 
 [![Article DOI](https://img.shields.io/badge/Electronics-10.3390%2Felectronics14173351-1f6feb.svg)](https://doi.org/10.3390/electronics14173351)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24910153.svg)](https://doi.org/10.5281/zenodo.24910153)
 [![Project site](https://img.shields.io/badge/site-sjkkang.github.io%2FSF--ProbeEval-2ea44f.svg)](https://sjkkang.github.io/SF-ProbeEval/)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-yellow.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
@@ -176,6 +177,22 @@ The framework and benchmark are being extended along the directions set out in t
   pages   = {3351},
   year    = {2025},
   doi     = {10.3390/electronics14173351}
+}
+```
+
+To cite the benchmark, code and data release (v1.1.0, archived on Zenodo):
+
+> Kang, Sujin. 2026. *SF-ProbeEval: benchmark, code and data for “LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction”* (v1.1.0). Zenodo. https://doi.org/10.5281/zenodo.24910153
+
+```bibtex
+@software{kang2026sfprobeeval_v110,
+  author    = {Kang, Sujin},
+  title     = {SF-ProbeEval: benchmark, code and data for ``LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction''},
+  version   = {v1.1.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24910153},
+  url       = {https://doi.org/10.5281/zenodo.24910153}
 }
 ```
 

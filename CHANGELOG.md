@@ -1,6 +1,12 @@
 # Changelog
 
-## v1.1.0 — 2026-12
+## Unreleased
+
+- Zenodo DOI of v1.1.0 (10.5281/zenodo.24910153) added to README, CITATION.cff and the project site.
+
+## v1.1.0 — 2026-12-07
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24910153
 
 Public research release accompanying Kang (2025), *Electronics* 14(17):3351.
 
