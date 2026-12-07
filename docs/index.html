@@ -136,7 +136,8 @@ footer{padding:36px 0 60px;color:var(--text-2);font-size:14px}
     <a class="btn primary" href="https://doi.org/10.3390/electronics14173351">Read the article (open access)</a>
     <a class="btn" href="https://github.com/sjkkang/SF-ProbeEval">Code &amp; data on GitHub</a>
     <a class="btn" href="https://github.com/sjkkang/SF-ProbeEval/blob/main/DATA_CARD.md">Data card</a>
-    <a class="btn" id="zenodoBtn" href="#cite">Cite</a>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.24910153">Zenodo archive (DOI)</a>
+    <a class="btn" href="#cite">Cite</a>
   </div>
   <div class="tiles sans" id="tiles"></div>
 </div></div>
@@ -317,7 +318,7 @@ INPUT_DATA_DIR=/path/to/amazing_stories ./scripts/run_full_pipeline.sh</pre>
 
 <section id="cite"><div class="wrap">
   <h2>Cite</h2>
-  <p class="sub">Please cite the article when using the benchmark, code or results.</p>
+  <p class="sub">Please cite the article when using the benchmark, code or results. The data and code release is archived on Zenodo.</p>
   <pre class="bib" id="bib">@article{kang2025sfprobeeval,
   author  = {Kang, Sujin},
   title   = {{LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction}},
@@ -328,6 +329,15 @@ INPUT_DATA_DIR=/path/to/amazing_stories ./scripts/run_full_pipeline.sh</pre>
   year    = {2025},
   doi     = {10.3390/electronics14173351}
 }</pre>
+  <p class="sans" style="margin:18px 0 6px"><b>Data and code release (v1.1.0)</b> · <a href="https://doi.org/10.5281/zenodo.24910153">doi:10.5281/zenodo.24910153</a></p>
+  <pre class="bib" id="bib2">@software{kang2026sfprobeeval_v110,
+  author    = {Kang, Sujin},
+  title     = {SF-ProbeEval: benchmark, code and data for ``LLM-Guided Weighted Contrastive Learning with Topic-Aware Masking for Efficient Domain Adaptation: A Case Study on Pulp-Era Science Fiction''},
+  version   = {v1.1.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24910153}
+}</pre>
   <div class="btns sans"><button class="btn" id="copyBib" type="button">Copy BibTeX</button>
   <a class="btn" href="https://github.com/sjkkang/SF-ProbeEval/blob/main/CITATION.cff">CITATION.cff</a></div>
 </div></section>
@@ -336,7 +346,7 @@ INPUT_DATA_DIR=/path/to/amazing_stories ./scripts/run_full_pipeline.sh</pre>
 <div class="lb" id="lb"><img alt=""></div>
 <footer class="sans"><div class="wrap">
   Code: MIT · Benchmark data and annotations: CC BY 4.0 · Source texts: <i>Amazing Stories</i> (1926–1931), digitised by the <a href="https://archive.org/details/amazingstoriesmagazine">Internet Archive</a>; sentence-level excerpts only.<br>
-  © 2025–2026 Sujin Kang · <a href="https://github.com/sjkkang/SF-ProbeEval">github.com/sjkkang/SF-ProbeEval</a>
+  © 2025–2026 Sujin Kang · Zenodo <a href="https://doi.org/10.5281/zenodo.24910153">doi:10.5281/zenodo.24910153</a> · <a href="https://github.com/sjkkang/SF-ProbeEval">github.com/sjkkang/SF-ProbeEval</a>
 </div></footer>
 
 <script>
@@ -406,7 +416,7 @@ function init(){
   $("#pnext").onclick = () => { pstate.p++; renderPairs(); };
   renderPairs();
 
-  $("#copyBib").onclick = () => navigator.clipboard.writeText($("#bib").textContent).then(() => { $("#copyBib").textContent = "Copied"; setTimeout(() => $("#copyBib").textContent = "Copy BibTeX", 1500); });
+  $("#copyBib").onclick = () => navigator.clipboard.writeText($("#bib").textContent + "\n\n" + $("#bib2").textContent).then(() => { $("#copyBib").textContent = "Copied"; setTimeout(() => $("#copyBib").textContent = "Copy BibTeX", 1500); });
 }
 
 function press(sel, btn){ document.querySelectorAll(sel).forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false")); }

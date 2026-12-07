@@ -10,6 +10,11 @@ repository-code: "https://github.com/sjkkang/SF-ProbeEval"
 url: "https://sjkkang.github.io/SF-ProbeEval/"
 license: MIT
 version: 1.1.0
+doi: "10.5281/zenodo.24910153"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24910153"
+    description: "Zenodo archive of release v1.1.0"
 date-released: "2026-12-07"
 keywords:
   - domain adaptation
